@@ -163,6 +163,44 @@ h1{font-size:clamp(1.6rem,4vw,2.3rem);font-weight:800;letter-spacing:-.035em}
 @media (max-width:480px){.mixl{grid-template-columns:1fr}}
 .card .mixl b{white-space:nowrap}
 
+/* notifications */
+.bell{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:14px;z-index:30;width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:14px;box-shadow:0 8px 24px -10px rgba(15,40,38,.3)}
+.bell svg{width:20px;height:20px}
+.bell .dot{position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#d64545;color:#fff;font-size:.7rem;font-weight:800;display:grid;place-items:center;border:2px solid var(--bg);font-variant-numeric:tabular-nums}
+.bell .dot[hidden]{display:none}
+.bell.ring svg{animation:ring .9s var(--ease)}
+@keyframes ring{15%{transform:rotate(16deg)}30%{transform:rotate(-14deg)}45%{transform:rotate(10deg)}60%{transform:rotate(-6deg)}}
+.npanel{position:fixed;top:calc(66px + env(safe-area-inset-top,0px));right:14px;z-index:40;width:min(380px,calc(100vw - 28px));max-height:min(70vh,560px);display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 60px -20px rgba(0,0,0,.35);
+  opacity:0;visibility:hidden;transform:translateY(-8px) scale(.98);transform-origin:top right;transition:opacity .25s var(--ease),transform .35s var(--ease),visibility 0s .35s}
+.npanel.open{opacity:1;visibility:visible;transform:none;transition:opacity .25s var(--ease),transform .35s var(--ease)}
+.nhead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.nhead h2{font-size:1rem;font-weight:700}
+.nhead div{display:flex;gap:6px}
+.nhead button{padding:6px 10px;font-size:.76rem;border-radius:8px}
+.nlist{list-style:none;padding:6px;margin:0;overflow-y:auto;min-height:0;flex:1}
+.nlist li{display:flex;gap:12px;padding:12px 10px;border-radius:12px;position:relative}
+.nlist li+li{margin-top:2px}
+.nlist li.new{background:color-mix(in srgb,var(--yolk) 14%,transparent)}
+.nlist li.empty{color:var(--muted);justify-content:center;padding:28px 10px;font-size:.9rem}
+.nic{width:36px;height:36px;border-radius:11px;flex:none;display:grid;place-items:center;background:var(--bg);color:var(--deep)}
+:root[data-theme="dark"] .nic{color:var(--yolk)}
+.nic svg{width:18px;height:18px}
+.nbody{min-width:0;flex:1}
+.nbody b{display:block;font-size:.88rem;font-weight:700}
+.nbody p{font-size:.82rem;color:var(--muted);margin-top:2px;line-height:1.4;overflow-wrap:anywhere}
+.nbody time{display:block;font-size:.72rem;color:var(--muted);margin-top:4px}
+.nbody .nact{margin-top:8px;padding:6px 12px;font-size:.78rem;background:var(--deep);border-color:var(--deep);color:#fff}
+:root[data-theme="dark"] .nbody .nact{background:var(--yolk);border-color:var(--yolk);color:#1b1400}
+.nfoot{padding:10px 16px;border-top:1px solid var(--line);font-size:.78rem;color:var(--muted);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.nfoot button{padding:6px 10px;font-size:.76rem;border-radius:8px}
+.toasts{position:fixed;top:calc(68px + env(safe-area-inset-top,0px));right:14px;z-index:60;display:grid;gap:10px;width:min(360px,calc(100vw - 28px));pointer-events:none}
+.toast{pointer-events:auto;display:flex;gap:12px;padding:14px;border-radius:16px;background:var(--surface);border:1px solid var(--line);box-shadow:0 18px 44px -16px rgba(0,0,0,.4);animation:tin .5s var(--ease) both;cursor:pointer}
+.toast.out{animation:tout .3s ease forwards}
+@keyframes tin{from{opacity:0;transform:translateX(24px)}}
+@keyframes tout{to{opacity:0;transform:translateX(24px)}}
+body.nopen .toasts{display:none}
+@media (prefers-reduced-motion:reduce){.bell.ring svg{animation:none}}
+
 .card,.side,.soon-card,.pcard,.conn,button,.nav a{transition:background-color .4s,border-color .4s,color .25s,transform .3s var(--ease)}
 .pwho{display:flex;align-items:center;gap:16px;margin-bottom:22px}
 .avatar{width:60px;height:60px;border-radius:50%;background:var(--yolk);color:#0c3b39;display:grid;place-items:center;font-weight:800;font-size:1.5rem;flex:none;text-transform:uppercase}
@@ -257,6 +295,16 @@ h1{font-size:clamp(1.6rem,4vw,2.3rem);font-weight:800;letter-spacing:-.035em}
             <button class="menu" id="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="side">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
             </button>
+            <button class="bell" id="bell" type="button" aria-label="Notifications" aria-expanded="false" aria-controls="npanel">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0"/></svg>
+                <span class="dot" id="bdot" hidden>0</span>
+            </button>
+            <section class="npanel" id="npanel" aria-label="Notifications" aria-hidden="true">
+                <div class="nhead"><h2>Notifications</h2><div><button type="button" id="nRead">Mark all read</button><button type="button" id="nClear">Clear</button></div></div>
+                <ul class="nlist" id="nlist"></ul>
+                <div class="nfoot" id="nfoot" hidden><span>Get alerts when this app is in the background.</span><button type="button" id="nAllow">Turn on</button></div>
+            </section>
+            <div class="toasts" id="toasts" aria-live="polite"></div>
             <div class="scrim" id="scrim"></div>
             <aside class="side" id="side">
                 <div class="brand"><span class="mark"><img src="favicon.svg" alt=""></span><span class="bt">Eggsorter</span></div>
@@ -422,9 +470,9 @@ function start(){
   if(started)return;started=true;status('Connecting…');
   // Firebase's built-in connection flag: true when the client is connected to the database server
   watchPath('.info/connected',v=>conn(v===true),()=>conn(false));
-  watchPath('stats/today',d=>{counts=d||{};renderAcc()},()=>{});
-  watchPath('accounting/prices',d=>{prices={...DEFAULT_PRICES,...(d||{})};renderAcc()},()=>{});
-  watchPath('accounting/expenses',d=>{expenses=Object.entries(d||{}).map(([id,v])=>({id,...v})).sort((a,b)=>(b.ts||0)-(a.ts||0));renderExp();renderAcc()},()=>{$('eTot').textContent='Permission denied. Publish the accounting rules.'});
+  watchPath('stats/today',d=>{counts=d||{};renderAcc();onCounts(counts)},()=>{});
+  watchPath('accounting/prices',d=>{prices={...DEFAULT_PRICES,...(d||{})};renderAcc();onPrices(prices)},()=>{});
+  watchPath('accounting/expenses',d=>{expenses=Object.entries(d||{}).map(([id,v])=>({id,...v})).sort((a,b)=>(b.ts||0)-(a.ts||0));renderExp();renderAcc();onExpenses(expenses)},()=>{$('eTot').textContent='Permission denied. Publish the accounting rules.'});
   watchPath(DATA_PATH,d=>{
     if(d==null){paint({});status('No data yet. Add grade counts at "'+DATA_PATH+'" in your Realtime Database.')}
     else{paint(d);status('Live',true)}
@@ -603,6 +651,100 @@ $('xPdf').onclick=async()=>{
   xBusy(true,'Preparing your PDF…');
   try{await exportPdf();xDlg.close()}
   catch(e){xBusy(false,'Could not create the PDF. Check your internet connection and try again.')}};
+
+// ---- notifications: new data, and new versions of the app ----
+const NKEY='eggsorter-notifs',NMAX=30;
+const NICON={
+  eggs:'<path d="M12 3c3.5 0 6 5 6 9a6 6 0 01-12 0c0-4 2.5-9 6-9z"/>',
+  money:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>',
+  price:'<path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1"/>',
+  system:'<path d="M21 12a9 9 0 11-3-6.7M21 3v6h-6"/>'};
+let notifs=[];
+try{notifs=JSON.parse(localStorage.getItem(NKEY)||'[]').slice(0,NMAX)}catch(e){}
+const saveN=()=>{try{localStorage.setItem(NKEY,JSON.stringify(notifs))}catch(e){}};
+const bell=$('bell'),npanel=$('npanel'),nlist=$('nlist');
+const ago=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?'Just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':new Date(t).toLocaleDateString('en-US',{month:'short',day:'numeric'})};
+function nIcon(t){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+(NICON[t]||NICON.system)+'</svg>'}
+function nItem(n,toast){
+  const li=document.createElement('li');if(!toast&&!n.read)li.className='new';
+  li.innerHTML='<span class="nic">'+nIcon(n.type)+'</span><div class="nbody"><b></b><p></p>'+(toast?'':'<time></time>')+'</div>';
+  li.querySelector('b').textContent=n.title;li.querySelector('p').textContent=n.body||'';
+  if(!toast)li.querySelector('time').textContent=ago(n.ts);
+  if(n.action==='reload'){const b=document.createElement('button');b.type='button';b.className='nact';b.textContent='Refresh now';
+    b.onclick=e=>{e.stopPropagation();location.reload()};li.querySelector('.nbody').appendChild(b)}
+  return li}
+function renderN(){
+  nlist.textContent='';
+  if(!notifs.length){const li=document.createElement('li');li.className='empty';li.textContent='You are all caught up.';nlist.appendChild(li)}
+  notifs.forEach(n=>nlist.appendChild(nItem(n)));
+  const u=notifs.filter(n=>!n.read).length,d=$('bdot');
+  d.hidden=!u;d.textContent=u>9?'9+':u;
+  bell.setAttribute('aria-label',u?'Notifications, '+u+' unread':'Notifications')}
+function setPanel(open){
+  npanel.classList.toggle('open',open);npanel.setAttribute('aria-hidden',!open);bell.setAttribute('aria-expanded',open);
+  document.body.classList.toggle('nopen',open);
+  if(open){renderN();$('nfoot').hidden=!('Notification' in window)||Notification.permission!=='default'}
+  else{notifs.forEach(n=>n.read=true);saveN();renderN()}}
+bell.onclick=e=>{e.stopPropagation();setPanel(!npanel.classList.contains('open'))};
+addEventListener('click',e=>{if(npanel.classList.contains('open')&&!npanel.contains(e.target))setPanel(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&npanel.classList.contains('open')){setPanel(false);bell.focus()}});
+$('nRead').onclick=()=>{notifs.forEach(n=>n.read=true);saveN();renderN()};
+$('nClear').onclick=()=>{notifs=[];saveN();renderN()};
+$('nAllow').onclick=async()=>{try{await Notification.requestPermission()}catch(e){}$('nfoot').hidden=Notification.permission!=='default'};
+function toast(n){
+  const t=nItem(n,true);t.className='toast';
+  $('toasts').appendChild(t);
+  const kill=()=>{t.classList.add('out');setTimeout(()=>t.remove(),300)};
+  t.onclick=()=>{kill();setPanel(true)};setTimeout(kill,n.action?12000:5500)}
+function deviceAlert(n){
+  if(!document.hidden||!('Notification' in window)||Notification.permission!=='granted')return;
+  const o={body:n.body||'',icon:'icons/icon-192.png',badge:'icons/icon-192.png',tag:n.type};
+  (navigator.serviceWorker?navigator.serviceWorker.ready.then(r=>r.showNotification(n.title,o)):Promise.reject()).catch(()=>{try{new Notification(n.title,o)}catch(e){}})}
+function notify(type,title,body,action,key){
+  if(key&&notifs.some(n=>n.key===key))return;
+  const n={id:Date.now()+Math.random(),type,title,body,action,key,ts:Date.now(),read:false};
+  notifs.unshift(n);notifs=notifs.slice(0,NMAX);saveN();renderN();
+  if(!npanel.classList.contains('open'))toast(n);
+  bell.classList.remove('ring');void bell.offsetWidth;bell.classList.add('ring');deviceAlert(n)}
+setInterval(renderN,6e4);renderN();
+
+// new egg counts (grouped, so a busy line gives one alert rather than hundreds)
+let cBase=null,cPend={},cTimer;
+function onCounts(c){
+  const v={};GRADES.forEach(([k])=>v[k]=Math.max(0,Number(c[k])||0));
+  if(cBase){
+    GRADES.forEach(([k])=>{const d=v[k]-cBase[k];if(d>0)cPend[k]=(cPend[k]||0)+d});
+    if(Object.keys(cPend).length){clearTimeout(cTimer);cTimer=setTimeout(()=>{
+      const tot=sum(Object.values(cPend)),parts=GRADES.filter(([k])=>cPend[k]).map(([k,n])=>n+' '+fmt(cPend[k]));
+      cPend={};notify('eggs','New eggs graded','+'+fmt(tot)+' eggs ('+parts.join(', ')+')')},4000)}}
+  cBase=v}
+// new expenses
+let eSeen=null;
+function onExpenses(list){
+  const ids=new Set(list.map(x=>x.id));
+  if(eSeen){const fresh=list.filter(x=>!eSeen.has(x.id));
+    fresh.slice(0,3).forEach(x=>notify('money','New expense added',(x.desc||'Expense')+' · '+money(Number(x.amount)||0)+' ('+(x.category||'Other')+')'));
+    if(fresh.length>3)notify('money',(fresh.length-3)+' more expenses added','Open Accounting to see them.')}
+  eSeen=ids}
+// price changes
+let pBase=null;
+function onPrices(p){
+  const j=JSON.stringify(GRADES.map(([k])=>Number(p[k])||0));
+  if(pBase!==null&&pBase!==j)notify('price','Egg prices updated','Revenue figures were recalculated with the new prices.');
+  pBase=j}
+// new version of the system (a new upload or push)
+let hadController=!!(navigator.serviceWorker&&navigator.serviceWorker.controller),siteSig=null;
+let sysAt=0;
+function sysUpdate(){if(Date.now()-sysAt<18e4)return;sysAt=Date.now();notify('system','A new version is ready','Eggsorter was updated. Refresh to use the latest version.','reload')}
+if(navigator.serviceWorker){
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadController)sysUpdate();hadController=true});
+  navigator.serviceWorker.ready.then(r=>{const chk=()=>r.update().catch(()=>{});setInterval(chk,12e4);addEventListener('focus',chk)}).catch(()=>{})}
+// also catches a push that did not change sw.js: compare the page's own version stamp
+async function checkSite(){
+  try{const r=await fetch('dashboard.html',{method:'HEAD',cache:'no-store'});
+    const sig=r.headers.get('etag')||r.headers.get('last-modified');if(!sig)return;
+    const was=siteSig;siteSig=sig;if(was&&was!==sig)sysUpdate()}catch(e){}}
+checkSite();setInterval(checkSite,12e4);addEventListener('focus',checkSite);
 renderAcc();renderExp();
 $('menu').onclick=()=>setDrawer(!document.body.classList.contains('open'));$('scrim').onclick=()=>setDrawer(false);
 $('out').onclick=async()=>{await logOut();location.replace('index.html')};
