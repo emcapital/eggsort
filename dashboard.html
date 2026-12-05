@@ -8,6 +8,12 @@
         <link rel="icon" href="favicon.svg" type="image/svg+xml">
         <link rel="icon" href="favicon.ico" sizes="any">
         <link rel="apple-touch-icon" href="apple-touch-icon.png">
+        <link rel="manifest" href="manifest.webmanifest">
+        <meta name="mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-title" content="Eggsorter">
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+        <script src="pwa.js"></script>
         <script src="theme.js"></script>
         <link
             href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
@@ -223,7 +229,6 @@ h1{font-size:clamp(1.6rem,4vw,2.3rem);font-weight:800;letter-spacing:-.035em}
                 <div class="brand"><span class="mark"><img src="favicon.svg" alt=""></span><span class="bt">Eggsorter</span></div>
                 <nav class="nav" aria-label="Main">
                     <a href="#overview" data-view="overview" title="Overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span class="lbl">Overview</span></a>
-                    <a href="#sorting" data-view="sorting" title="Sorting"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h13M3 12h9M3 18h5"/><path d="M17 14l3 3 3-3M20 17V7"/></svg><span class="lbl">Sorting</span></a>
                     <a href="#counting" data-view="counting" title="Counting"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h14M5 15h14M10 4L8 20M16 4l-2 16"/></svg><span class="lbl">Counting</span></a>
                     <a href="#accounting" data-view="accounting" title="Accounting"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg><span class="lbl">Accounting</span></a>
                     <a href="#settings" data-view="settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="lbl">Settings</span></a>
@@ -384,8 +389,8 @@ watchAuth(u=>{
   watchPath('profiles/'+u.uid,d=>{dbName=d&&typeof d.name==='string'?d.name:'';showName()},()=>{});
   document.body.classList.add('ready');start()});
 
-// ---- menu pages (hash routing: dashboard.html#sorting) ----
-const VIEWS={overview:'Overview',sorting:'Sorting',counting:'Counting',accounting:'Accounting',settings:'Settings',profile:'Profile'};
+// ---- menu pages (hash routing: dashboard.html#counting) ----
+const VIEWS={overview:'Overview',counting:'Counting',accounting:'Accounting',settings:'Settings',profile:'Profile'};
 const ICONS={};
 document.querySelectorAll('.nav a').forEach(a=>ICONS[a.dataset.view]=a.querySelector('svg').outerHTML);
 const menuBtn=$('menu');

@@ -8,6 +8,12 @@
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="icon" href="favicon.ico" sizes="any">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Eggsorter">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <script src="pwa.js"></script>
     <script src="theme.js"></script>
     <link
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
@@ -170,6 +176,29 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--focus);outline-offs
   .top p,.or{display:none}.top h1{margin-bottom:12px}.fld input{height:48px}.go{height:48px}.sso{height:44px;margin-top:10px}.msg{min-height:14px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 .mark{background:none!important;overflow:hidden}.mark img{display:block;width:100%;height:100%}
+
+/* ---------- install (PWA) pop-up ---------- */
+.pwa{position:fixed;inset:0;z-index:50;display:grid;place-items:end center;padding:16px calc(16px + env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) calc(16px + env(safe-area-inset-left,0px));
+  background:rgba(8,24,23,.5);backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:opacity .35s var(--ease),visibility 0s .35s}
+.pwa.show{opacity:1;visibility:visible;transition:opacity .35s var(--ease)}
+.pwa-card{width:min(420px,100%);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:24px 22px 18px;
+  box-shadow:0 24px 60px rgba(0,0,0,.28);transform:translateY(28px) scale(.98);transition:transform .5s var(--ease)}
+.pwa.show .pwa-card{transform:none}
+.pwa-ic{width:56px;height:56px;border-radius:16px;overflow:hidden;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.pwa-ic img{display:block;width:100%;height:100%}
+.pwa-card h3{margin-top:16px;font-size:1.25rem;font-weight:800;letter-spacing:-.02em}
+.pwa-card p{margin-top:6px;color:var(--muted);line-height:1.55;font-size:.92rem}
+.pwa-ios{display:none;margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-size:.86rem;line-height:1.6}
+.pwa-ios svg{width:16px;height:16px;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pwa.ios .pwa-ios{display:block}
+.pwa-act{display:flex;gap:10px;margin-top:18px}
+.pwa-act button{flex:1;height:48px;border-radius:13px;font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;transition:transform .2s var(--ease),opacity .2s}
+.pwa-act button:active{transform:scale(.97)}
+.pwa-act button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.pwa-no{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.pwa-yes{background:var(--btn);color:var(--btn-ink);border:0}
+.pwa.ios .pwa-yes{display:none}
+.pwa-never{display:block;margin:12px auto 0;background:none;border:0;color:var(--muted);font:inherit;font-size:.78rem;cursor:pointer;text-decoration:underline}
 </style>
   </head>
   <body>
@@ -249,6 +278,58 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--focus);outline-offs
         </div>
       </div>
     </main>
+
+    <div class="pwa" id="pwa" role="dialog" aria-modal="true" aria-labelledby="pwaT" aria-hidden="true">
+      <div class="pwa-card">
+        <div class="pwa-ic"><img src="icons/icon-192.png" alt=""></div>
+        <h3 id="pwaT">Install Eggsorter</h3>
+        <p>Add Eggsorter to your home screen for one-tap access, a full-screen
+          app experience and faster loading on the farm floor.</p>
+        <div class="pwa-ios">To install: tap <b>Share</b>
+          <svg viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg>
+          then choose <b>Add to Home Screen</b>.</div>
+        <div class="pwa-act">
+          <button type="button" class="pwa-no" id="pwaNo">Not now</button>
+          <button type="button" class="pwa-yes" id="pwaYes">Install app</button>
+        </div>
+        <button type="button" class="pwa-never" id="pwaNever">Don't ask again</button>
+      </div>
+    </div>
+
+    <script>
+// ---------- install (PWA) pop-up ----------
+(()=>{
+  const KEY='eggsorter-pwa-hide',DAY=864e5;
+  const $=id=>document.getElementById(id);
+  const pop=$('pwa');
+  const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const read=()=>{try{return localStorage.getItem(KEY)}catch(e){return null}};
+  const write=v=>{try{localStorage.setItem(KEY,v)}catch(e){}};
+  const hidden=()=>{const v=read();return v==='never'||(v&&Date.now()<+v)};
+  let shown=false,last=null;
+  function open(){
+    if(shown||EggPWA.installed()||hidden())return;
+    shown=true;pop.classList.add('show');pop.setAttribute('aria-hidden','false');
+    last=document.activeElement;$(isIOS?'pwaNo':'pwaYes').focus({preventScroll:true});
+  }
+  function close(){shown=false;pop.classList.remove('show');pop.setAttribute('aria-hidden','true');last&&last.focus&&last.focus({preventScroll:true})}
+  $('pwaNo').onclick=()=>{write(String(Date.now()+3*DAY));close()};      // ask again in 3 days
+  $('pwaNever').onclick=()=>{write('never');close()};
+  pop.addEventListener('click',e=>{if(e.target===pop)$('pwaNo').click()});
+  addEventListener('keydown',e=>{if(shown&&e.key==='Escape')$('pwaNo').click()});
+  $('pwaYes').onclick=async()=>{
+    const r=await EggPWA.prompt();
+    if(r==='dismissed')write(String(Date.now()+3*DAY));
+    close();
+  };
+  addEventListener('eggpwa-installed',close);
+  // Chrome / Edge / Android: show once the browser says the app is installable
+  addEventListener('eggpwa-available',()=>setTimeout(open,1200));
+  if(EggPWA.canPrompt())setTimeout(open,1200);
+  // iOS Safari has no install event, so show the "Add to Home Screen" steps instead
+  if(isIOS)pop.classList.add('ios'),setTimeout(open,2000);
+})();
+</script>
 
     <script type="module">
 import {watchAuth,signInEmail,signUpEmail,signInGoogle,logOut} from './firebase.js';
@@ -330,6 +411,7 @@ const MOON='<path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z" />',SUN='<circle 
 function themeIcon(){const d=EggTheme.get()==='dark';$('theme').firstElementChild.innerHTML=d?SUN:MOON;$('theme').setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode')}
 $('theme').onclick=e=>EggTheme.toggle(e);
 addEventListener('themechange',themeIcon);themeIcon();
+
 </script>
   </body>
 </html>
