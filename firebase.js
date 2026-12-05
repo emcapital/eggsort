@@ -15,13 +15,13 @@ import {
 import { getDatabase, ref, onValue, set, push, remove } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
 const firebaseConfig = {
-    apiKey: "AIzaSyB6K5BL2nThZsz6UpS9ai5KHXRvI9oQa4c",
-    authDomain: "eggsorter-3d128.firebaseapp.com",
-    projectId: "eggsorter-3d128",
-    storageBucket: "eggsorter-3d128.firebasestorage.app",
-    messagingSenderId: "102128420175",
-    appId: "1:102128420175:web:b0584d1066cb42d65a713a",
-    measurementId: "G-52NDXLBRWH",
+    apiKey: "AIzaSyBo-XOqLKlWUFaOywOFYWBzO7NZLU53Wow",
+    authDomain: "eggsort-9ec04.firebaseapp.com",
+    projectId: "eggsort-9ec04",
+    storageBucket: "eggsort-9ec04.firebasestorage.app",
+    messagingSenderId: "888932455506",
+    appId: "1:888932455506:web:fec13468fffc0219b33b8b",
+    measurementId: "G-7J0D8TN7QQ",
     // Copy the exact URL from Firebase console > Realtime Database (it differs if you picked another region,
     // e.g. https://eggsorter-3d128-default-rtdb.asia-southeast1.firebasedatabase.app)
     databaseURL: "https://eggsorter-3d128-default-rtdb.asia-southeast1.firebasedatabase.app",
