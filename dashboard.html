@@ -130,6 +130,39 @@ h1{font-size:clamp(1.6rem,4vw,2.3rem);font-weight:800;letter-spacing:-.035em}
 #themeBtn svg{width:16px;height:16px}
 #themeBtn:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
 :root[data-theme="dark"] #themeBtn:focus-visible,:root[data-theme="dark"] .nav a:focus-visible,:root[data-theme="dark"] #out:focus-visible,:root[data-theme="dark"] .menu:focus-visible{outline-color:var(--yolk)}
+/* overview snapshot */
+.ov{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ovw{grid-column:1/-1}
+.ovc{padding:20px}
+.ovh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.ovh h2{font-size:1rem;font-weight:700;letter-spacing:-.01em}
+.ovh a{font-size:.82rem}
+.mix{display:flex;height:12px;border-radius:8px;overflow:hidden;background:var(--line);gap:2px}
+.mix i{display:block;height:100%;min-width:0;transition:flex-grow 1s var(--ease)}
+.mixl{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.mixl li{display:flex;align-items:center;gap:8px;font-size:.84rem;color:var(--muted);min-width:0}
+.mixl li::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--c);flex:none}
+.card .mixl b{margin-left:auto;color:var(--ink);font-variant-numeric:tabular-nums;font-weight:700;font-size:.84rem;letter-spacing:0;display:inline}
+.ovh a{color:var(--deep);font-weight:700;text-decoration:none}
+:root[data-theme="dark"] .ovh a{color:var(--yolk)}
+.ovh a:hover{text-decoration:underline}
+.card .mixl span{font-size:.84rem}
+.ovk{display:grid;gap:12px;margin:0}
+.ovk div{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.ovk dt{color:var(--muted);font-size:.86rem}
+.ovk dd{margin:0;font-size:1.25rem;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;text-align:right}
+.ovk dd.pos{color:#1f9d6b}.ovk dd.neg{color:#d64545}
+.ovl{list-style:none;padding:0;margin:0}
+.ovl li{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:.9rem}
+.ovl li:first-child{border-top:0;padding-top:0}
+.ovl li.empty{color:var(--muted)}
+.ovl .d{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ovl .d small{color:var(--muted);margin-left:8px}
+.ovl .a{font-weight:700;font-variant-numeric:tabular-nums}
+@media (max-width:700px){.ov{grid-template-columns:1fr}}
+@media (max-width:480px){.mixl{grid-template-columns:1fr}}
+.card .mixl b{white-space:nowrap}
+
 .card,.side,.soon-card,.pcard,.conn,button,.nav a{transition:background-color .4s,border-color .4s,color .25s,transform .3s var(--ease)}
 .pwho{display:flex;align-items:center;gap:16px;margin-bottom:22px}
 .avatar{width:60px;height:60px;border-radius:50%;background:var(--yolk);color:#0c3b39;display:grid;place-items:center;font-weight:800;font-size:1.5rem;flex:none;text-transform:uppercase}
@@ -251,11 +284,29 @@ h1{font-size:clamp(1.6rem,4vw,2.3rem);font-weight:800;letter-spacing:-.035em}
         <main>
             <section class="view" id="v-overview">
             <h1 id="hi">Welcome</h1>
-            <p class="sub">Live grading counts across your sorting lines.</p>
+            <p class="sub">A quick snapshot of your system today.</p>
             <div class="total"><b id="tot">0</b><span>eggs graded
                     today</span></div>
             <p class="status" id="st">Connecting…</p>
-            <div class="grid" id="grid"></div>
+            <div class="ov">
+                <div class="card ovc" style="--i:0">
+                    <div class="ovh"><h2>Grade mix</h2><a href="#counting">Counting</a></div>
+                    <div class="mix" id="mix" aria-hidden="true"></div>
+                    <ul class="mixl" id="mixl"></ul>
+                </div>
+                <div class="card ovc" style="--i:1">
+                    <div class="ovh"><h2>Money today</h2><a href="#accounting">Accounting</a></div>
+                    <dl class="ovk">
+                        <div><dt>Revenue</dt><dd id="oRev">₱0.00</dd></div>
+                        <div><dt>Expenses</dt><dd id="oExp">₱0.00</dd></div>
+                        <div><dt>Net profit</dt><dd id="oNet">₱0.00</dd></div>
+                    </dl>
+                </div>
+                <div class="card ovc ovw" style="--i:2">
+                    <div class="ovh"><h2>Latest expenses</h2><a href="#accounting">See all</a></div>
+                    <ul class="ovl" id="oExpL"></ul>
+                </div>
+            </div>
             </section>
             <section class="view" id="v-profile" hidden>
                 <h1>Profile</h1>
@@ -351,17 +402,16 @@ const $=id=>document.getElementById(id),fmt=v=>v.toLocaleString('en-US');
 // Where the grade counts live in your Realtime Database: { small: 0, medium: 0, large: 0, xl: 0 }
 const DATA_PATH='stats/today';
 const GRADES=[['small','Small','under 53 g'],['medium','Medium','53–63 g'],['large','Large','63–73 g'],['xl','XL','over 73 g']];
-const grid=$('grid'),st=$('st'),last={};
-const cards=GRADES.map(([k,n,w],i)=>{
-  const c=document.createElement('div');c.className='card';c.style.setProperty('--i',i);
-  c.innerHTML=`<b>0</b><span>${n} · ${w}</span><div class="bar"><i></i></div>`;grid.appendChild(c);return c});
+const st=$('st');
+const COLORS=['#f4b62c','#e08a1e','#0f7c78','#7aa7a3'];
+const mix=$('mix'),mixl=$('mixl'),segs=[],legend=[];
+GRADES.forEach(([k,n],i)=>{
+  const seg=document.createElement('i');seg.style.background=COLORS[i];seg.style.flexGrow=0;seg.title=n;mix.appendChild(seg);segs.push(seg);
+  const li=document.createElement('li');li.style.setProperty('--c',COLORS[i]);li.innerHTML='<span></span><b>0</b>';li.firstChild.textContent=n;mixl.appendChild(li);legend.push(li)});
 function paint(data){
   const vals=GRADES.map(([k])=>Math.max(0,Number(data[k])||0)),t=vals.reduce((a,b)=>a+b,0);
   $('tot').textContent=fmt(t);
-  cards.forEach((c,i)=>{
-    c.querySelector('b').textContent=fmt(vals[i]);c.querySelector('.bar i').style.width=(t?vals[i]/t*100:0)+'%';
-    if(last[i]!==undefined&&last[i]!==vals[i]){c.classList.remove('hit');void c.offsetWidth;c.classList.add('hit')}
-    last[i]=vals[i]})}
+  vals.forEach((v,i)=>{segs[i].style.flexGrow=v;legend[i].querySelector('b').textContent=fmt(v)+(t?' · '+Math.round(v/t*100)+'%':'')})}
 function status(t,live){st.textContent=t;st.classList.toggle('live',!!live)}
 let connTimer;
 function conn(ok){const c=$('conn');c.className='conn '+(ok?'on':'off');c.textContent=ok?'Connected':'Not connected';
@@ -460,8 +510,19 @@ function renderAcc(){
   const kn=$('kNet');kn.textContent=money(net);kn.className=net>0?'pos':net<0?'neg':'';
   $('kMar').textContent=R?'Net profit today · '+Math.round(net/R*100)+'% margin':'Net profit today';
   $('kAvg').textContent=money(T?R/T:0);
-  $('eTot').textContent=expenses.length?'Today: '+money(exp):''}
+  $('eTot').textContent=expenses.length?'Today: '+money(exp):'';
+  $('oRev').textContent=money(R);$('oExp').textContent=money(exp);
+  const on=$('oNet');on.textContent=money(net);on.className=net>0?'pos':net<0?'neg':''}
+function renderOvExp(){
+  const ul=$('oExpL');ul.textContent='';
+  if(!expenses.length){const li=document.createElement('li');li.className='empty';li.textContent='No expenses yet.';ul.appendChild(li);return}
+  expenses.slice(0,3).forEach(x=>{
+    const li=document.createElement('li');li.innerHTML='<span class="d"></span><span class="a"></span>';
+    li.firstChild.textContent=x.desc||'Expense';
+    const sm=document.createElement('small');sm.textContent=(x.category||'Other')+' · '+new Date(x.ts).toLocaleString('en-US',{month:'short',day:'numeric'});li.firstChild.appendChild(sm);
+    li.lastChild.textContent=money(Number(x.amount)||0);ul.appendChild(li)})}
 function renderExp(){
+  renderOvExp();
   const ul=$('eItems');ul.textContent='';
   if(!expenses.length){const li=document.createElement('li');li.className='empty';li.textContent='No expenses yet. Add your first one above.';ul.appendChild(li);return}
   expenses.slice(0,50).forEach(x=>{
