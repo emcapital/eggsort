@@ -288,6 +288,101 @@ body.nopen .toasts{display:none}
 .xopt b{display:block;font-size:.95rem;font-weight:700}
 .xopt small{display:block;color:var(--muted);font-size:.8rem;font-weight:500;margin-top:2px}
 #xMsg{min-height:20px;margin-top:8px}
+/* ---- counting ---- */
+.ckpi{margin-bottom:16px}
+.ckpi .card b{font-size:clamp(1.35rem,2.4vw,1.9rem);overflow-wrap:anywhere}
+.ckpi .card b.pos{color:#1f9d6b}.ckpi .card b.neg{color:#d64545}
+.cgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:8px}
+@media (max-width:1180px){.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.cgrid{grid-template-columns:1fr}}
+.gc .gh{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.gc .gh i{width:12px;height:12px;border-radius:4px;background:var(--c);flex:none}
+.gc .gh strong{display:block;font-size:.95rem;font-weight:700}
+.gc .gh small{display:block;color:var(--muted);font-size:.78rem;margin-top:1px}
+.gc b{font-size:2.4rem}
+.gc .bar i{background:var(--c)}
+.cmsg{min-height:22px;margin:0 0 14px}
+.feed{list-style:none;padding:0;margin:0;max-height:340px;overflow-y:auto}
+.feed li{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:.92rem;animation:in .5s var(--ease) both}
+.feed li:first-child{border-top:0}
+.feed li::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--c,var(--line));flex:none}
+.feed .fn{flex:1;min-width:0;font-weight:600}
+.feed .fn em{font-style:normal;color:var(--muted);font-weight:500}
+.feed time{color:var(--muted);font-size:.78rem;white-space:nowrap}
+.feed li.empty{display:block;text-align:center;color:var(--muted);padding:22px 0}
+.feed li.empty::before{display:none}
+.htable .num{text-align:right}
+.cfilter{margin-bottom:16px}
+.fchips{display:flex;flex-wrap:wrap;gap:8px}
+.fchip{height:38px;padding:0 15px;border-radius:999px;font-size:.84rem}
+.fchip[aria-pressed="true"]{background:var(--deep);border-color:var(--deep);color:#fff}
+:root[data-theme="dark"] .fchip[aria-pressed="true"]{background:var(--yolk);border-color:var(--yolk);color:#1b1400}
+.frange{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+.frange[hidden]{display:none}
+.apanel .frange label{flex:1 1 150px;margin:0}
+.apanel .frange label span{display:block;margin-bottom:6px}
+@media (max-width:560px){.htable th:last-child,.htable td:last-child{display:table-cell}}
+
+/* ---- motion layer: smooth animation across the dashboard ---- */
+html{scroll-behavior:smooth}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes fade{from{opacity:0}}
+@keyframes pop{from{opacity:0;transform:scale(.4)}60%{transform:scale(1.12)}}
+@keyframes slideIn{from{opacity:0;transform:translateX(-18px)}}
+/* first load: sidebar slides in, menu items and brand follow */
+@media (min-width:821px){.side{animation:slideIn .8s var(--ease) both}}
+.brand{animation:fade .9s ease .05s both}
+.nav a{animation:rise .55s var(--ease) both}
+.nav a:nth-child(1){animation-delay:0.12s}.nav a:nth-child(2){animation-delay:0.17s}.nav a:nth-child(3){animation-delay:0.22s}.nav a:nth-child(4){animation-delay:0.27s}.nav a:nth-child(5){animation-delay:0.32s}.nav a:nth-child(6){animation-delay:0.37s}.nav a:nth-child(7){animation-delay:0.42s}
+.nav a svg{transition:transform .35s var(--ease)}
+.nav a:hover svg{transform:translateX(2px) scale(1.1)}
+/* every page: heading, panels and forms rise in one after another each time you open it */
+.view>h1,.view>.sub,.view>.pwho,.view>.apanel,.view>.agrid,.view>.pgrid,.view>.pcard{animation:rise .65s var(--ease) both}
+.view>:nth-child(1){animation-delay:0.00s}.view>:nth-child(2){animation-delay:0.06s}.view>:nth-child(3){animation-delay:0.12s}.view>:nth-child(4){animation-delay:0.18s}.view>:nth-child(5){animation-delay:0.24s}.view>:nth-child(6){animation-delay:0.30s}.view>:nth-child(7){animation-delay:0.36s}.view>:nth-child(8){animation-delay:0.42s}.view>:nth-child(9){animation-delay:0.48s}
+/* table rows, expense lists, overview lists and notifications stagger in */
+.atable tbody tr,.elist li,.ovl li{animation:rise .5s var(--ease) both;animation-delay:.55s}
+.atable tbody tr:nth-child(1){animation-delay:0.15s}.atable tbody tr:nth-child(2){animation-delay:0.19s}.atable tbody tr:nth-child(3){animation-delay:0.23s}.atable tbody tr:nth-child(4){animation-delay:0.27s}.atable tbody tr:nth-child(5){animation-delay:0.31s}.atable tbody tr:nth-child(6){animation-delay:0.35s}.atable tbody tr:nth-child(7){animation-delay:0.39s}.atable tbody tr:nth-child(8){animation-delay:0.43s}.atable tbody tr:nth-child(9){animation-delay:0.47s}.atable tbody tr:nth-child(10){animation-delay:0.51s}.elist li:nth-child(1){animation-delay:0.15s}.elist li:nth-child(2){animation-delay:0.19s}.elist li:nth-child(3){animation-delay:0.23s}.elist li:nth-child(4){animation-delay:0.27s}.elist li:nth-child(5){animation-delay:0.31s}.elist li:nth-child(6){animation-delay:0.35s}.elist li:nth-child(7){animation-delay:0.39s}.elist li:nth-child(8){animation-delay:0.43s}.elist li:nth-child(9){animation-delay:0.47s}.elist li:nth-child(10){animation-delay:0.51s}.ovl li:nth-child(1){animation-delay:0.25s}.ovl li:nth-child(2){animation-delay:0.30s}.ovl li:nth-child(3){animation-delay:0.35s}.ovl li:nth-child(4){animation-delay:0.40s}.ovl li:nth-child(5){animation-delay:0.45s}.ovl li:nth-child(6){animation-delay:0.50s}
+.npanel.open .nlist li{animation:rise .45s var(--ease) both;animation-delay:.4s}
+.npanel.open .nlist li:nth-child(1){animation-delay:0.05s}.npanel.open .nlist li:nth-child(2){animation-delay:0.10s}.npanel.open .nlist li:nth-child(3){animation-delay:0.15s}.npanel.open .nlist li:nth-child(4){animation-delay:0.20s}.npanel.open .nlist li:nth-child(5){animation-delay:0.25s}.npanel.open .nlist li:nth-child(6){animation-delay:0.30s}
+/* hover lift for cards, press feedback for buttons */
+.card{transition:background-color .4s,border-color .4s,color .25s,transform .3s var(--ease),box-shadow .35s var(--ease)}
+@media (hover:hover){
+  .card:hover{transform:translateY(-3px);box-shadow:0 14px 30px -16px rgba(15,40,38,.35);border-color:color-mix(in srgb,var(--deep) 35%,var(--line))}
+  :root[data-theme="dark"] .card:hover{box-shadow:0 14px 30px -16px rgba(0,0,0,.7);border-color:color-mix(in srgb,var(--yolk) 40%,var(--line))}
+}
+button:active:not(:disabled){transform:scale(.96);transition-duration:.12s}
+/* overlays, badges, avatar */
+body.open .scrim{animation:fade .3s ease both}
+.xdlg[open]::backdrop{animation:fade .35s ease both}
+.bell .dot:not([hidden]){animation:pop .45s var(--ease)}
+.avatar{animation:pop .6s var(--ease) .1s both}
+/* smooth light/dark switch (class is added for half a second while the theme changes) */
+.theming *,.theming *::before,.theming *::after{transition:background-color .45s ease,color .45s ease,border-color .45s ease,fill .45s ease,stroke .45s ease,box-shadow .45s ease!important}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-delay:0s!important}}
+/* Counting: Live activity and Daily save panels share the same height */
+#v-counting .agrid{align-items:stretch}
+/* Counting download */
+.fhead{align-items:flex-start}
+.fhead-l{display:flex;flex-direction:column;gap:4px;min-width:0}
+.fhead-l .pmsg{font-weight:500}
+#cDl{height:40px;padding:0 16px;font-size:.84rem;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+#cDl svg{width:15px;height:15px}
+@media (max-width:520px){#cDl{width:100%}}
+.cdl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+@media (max-width:420px){.cdl{grid-template-columns:1fr}}
+.dlc{display:flex;flex-direction:column;align-items:center;gap:16px;padding:22px 14px 16px;border:1.5px solid var(--line);border-radius:16px;background:var(--bg)}
+.dli{width:58px;height:58px;border-radius:17px;display:grid;place-items:center;background:var(--yolk);color:#0c3b39}
+.dli svg{width:28px;height:28px}
+.dlc.csv .dli{background:#1f9d6b;color:#fff}
+.dlc button{width:100%;height:42px;padding:0 12px;font-size:.86rem}
+.xdlg[open] .dlc{animation:rise .5s var(--ease) both}
+.xdlg[open] .dlc:nth-child(1){animation-delay:.08s}.xdlg[open] .dlc:nth-child(2){animation-delay:.14s}
+#cDlMsg{min-height:20px;margin-top:10px;text-align:center}
+/* phones: period chips share the width evenly (3 per row) */
+@media (max-width:560px){
+  .fchips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .fchip{width:100%;padding:0 4px;font-size:.8rem;white-space:nowrap;text-align:center}
+}
 </style>
     </head>
     <body>
@@ -418,6 +513,57 @@ body.nopen .toasts{display:none}
                 </div>
             </section>
 
+            <section class="view" id="v-counting" hidden>
+                <h1>Counting</h1>
+                <p class="sub">A summary of egg counts by grade for the day or days you pick. Today's numbers update live.</p>
+                <div class="apanel cfilter">
+                    <div class="ahead fhead">
+                        <div class="fhead-l"><h2>Show summary for</h2><span class="pmsg" id="fNote"></span></div>
+                        <button class="primary" id="cDl" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M5 21h14"/></svg>Download</button>
+                    </div>
+                    <div class="fchips" id="fChips" role="group" aria-label="Summary period">
+                        <button type="button" class="fchip" data-m="today" aria-pressed="true">Today</button>
+                        <button type="button" class="fchip" data-m="yesterday" aria-pressed="false">Yesterday</button>
+                        <button type="button" class="fchip" data-m="7" aria-pressed="false">Last 7 days</button>
+                        <button type="button" class="fchip" data-m="30" aria-pressed="false">Last 30 days</button>
+                        <button type="button" class="fchip" data-m="month" aria-pressed="false">This month</button>
+                        <button type="button" class="fchip" data-m="custom" aria-pressed="false">Custom</button>
+                    </div>
+                    <div class="frange" id="fRange" hidden>
+                        <label><span>From</span><input type="date" id="fFrom"></label>
+                        <label><span>To</span><input type="date" id="fTo"></label>
+                    </div>
+                </div>
+                <div class="grid ckpi">
+                    <div class="card" style="--i:0"><b id="cTot">0</b><span id="cTotM">Eggs graded · Today</span></div>
+                    <div class="card" style="--i:1"><b id="cRate">0.0</b><span id="cRateM">Eggs per minute · last 5 min</span></div>
+                    <div class="card" style="--i:2"><b id="cTop">–</b><span id="cTopM">No eggs graded yet today</span></div>
+                    <div class="card" style="--i:3"><b id="cPrev">–</b><span id="cPrevM">No saved days yet</span></div>
+                </div>
+                <div class="cgrid" id="cGrid"></div>
+                <p class="pmsg cmsg" id="cMsg" role="status"></p>
+                <div class="agrid">
+                    <div class="apanel">
+                        <div class="ahead"><h2>Live activity</h2><span class="pmsg">Since you opened this page</span></div>
+                        <ul class="feed" id="cFeed"></ul>
+                    </div>
+                    <div class="apanel">
+                        <h2>Daily save</h2>
+                        <p class="pnote" style="margin-top:10px">Today's counts are saved to the history below automatically at midnight, and a new day starts at zero. There is nothing to press.</p>
+                        <div class="prow"><span class="pmsg" id="cEndM" role="status">Next save at midnight (local time)</span></div>
+                    </div>
+                </div>
+                <div class="apanel">
+                    <div class="ahead"><h2>Previous days</h2><span class="pmsg" id="hNote"></span></div>
+                    <div class="tscroll">
+                        <table class="atable htable">
+                            <thead><tr><th>Date</th><th class="num">Total</th><th class="num">Small</th><th class="num">Medium</th><th class="num">Large</th><th class="num">XL</th></tr></thead>
+                            <tbody id="hRows"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
             <section class="view soon" id="v-soon" hidden>
                 <div class="soon-card">
                     <div class="soon-ico" id="soonI"></div>
@@ -444,8 +590,27 @@ body.nopen .toasts{display:none}
                 <p class="pmsg" id="xMsg" role="status"></p>
             </div>
         </dialog>
+        <dialog class="xdlg" id="cDlg" aria-labelledby="cDlTitle">
+            <div class="xin">
+                <div class="xhead">
+                    <h2 id="cDlTitle">Download</h2>
+                    <button class="xclose" id="cDlClose" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+                </div>
+                <div class="cdl">
+                    <div class="dlc">
+                        <span class="dli"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
+                        <button class="primary" id="cDlPdf" type="button">Download PDF</button>
+                    </div>
+                    <div class="dlc csv">
+                        <span class="dli"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></svg></span>
+                        <button class="primary" id="cDlCsv" type="button">Download CSV</button>
+                    </div>
+                </div>
+                <p class="pmsg" id="cDlMsg" role="status"></p>
+            </div>
+        </dialog>
         <script type="module">
-import {watchAuth,logOut,watchPath,db,saveProfile,resetPassword,setPath,addItem,removePath} from './firebase.js';
+import {watchAuth,logOut,watchPath,db,saveProfile,resetPassword,setPath,addItem,removePath,updatePaths,inc,claimDay} from './firebase.js';
 const $=id=>document.getElementById(id),fmt=v=>v.toLocaleString('en-US');
 // Where the grade counts live in your Realtime Database: { small: 0, medium: 0, large: 0, xl: 0 }
 const DATA_PATH='stats/today';
@@ -470,7 +635,9 @@ function start(){
   if(started)return;started=true;status('Connecting…');
   // Firebase's built-in connection flag: true when the client is connected to the database server
   watchPath('.info/connected',v=>conn(v===true),()=>conn(false));
-  watchPath('stats/today',d=>{counts=d||{};renderAcc();onCounts(counts)},()=>{});
+  watchPath('stats/today',d=>{counts=d||{};liveLoaded=true;renderAcc();onCounts(counts);onLive(counts);maybeRoll()},()=>{});
+  watchPath('stats/day',d=>{liveDay=typeof d==='string'?d:null;dayKnown=true;maybeRoll()},()=>{});
+  watchPath('history',d=>{hist=d||{};renderHist();renderSummary()},()=>{$('hNote').textContent='Permission denied. Allow signed-in users to read "history".'});
   watchPath('accounting/prices',d=>{prices={...DEFAULT_PRICES,...(d||{})};renderAcc();onPrices(prices)},()=>{});
   watchPath('accounting/expenses',d=>{expenses=Object.entries(d||{}).map(([id,v])=>({id,...v})).sort((a,b)=>(b.ts||0)-(a.ts||0));renderExp();renderAcc();onExpenses(expenses)},()=>{$('eTot').textContent='Permission denied. Publish the accounting rules.'});
   watchPath(DATA_PATH,d=>{
@@ -496,9 +663,9 @@ function setDrawer(open){document.body.classList.toggle('open',open);menuBtn.set
 function route(){
   const raw=(location.hash||'#overview').slice(1),k=VIEWS[raw]?raw:'overview';
   document.querySelectorAll('.nav a').forEach(a=>{const on=a.dataset.view===k;a.classList.toggle('active',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
-  const ov=k==='overview',pr=k==='profile',ac=k==='accounting';
-  $('v-overview').hidden=!ov;$('v-profile').hidden=!pr;$('v-accounting').hidden=!ac;$('v-soon').hidden=ov||pr||ac;
-  if(!ov&&!pr&&!ac){$('soonT').textContent=VIEWS[k]+' – coming soon';$('soonI').innerHTML=ICONS[k]}
+  const ov=k==='overview',pr=k==='profile',ac=k==='accounting',ct=k==='counting';
+  $('v-overview').hidden=!ov;$('v-profile').hidden=!pr;$('v-accounting').hidden=!ac;$('v-counting').hidden=!ct;$('v-soon').hidden=ov||pr||ac||ct;
+  if(!ov&&!pr&&!ac&&!ct){$('soonT').textContent=VIEWS[k]+' – coming soon';$('soonI').innerHTML=ICONS[k]}
   document.title='Eggsorter – '+VIEWS[k];
   setDrawer(false);window.scrollTo(0,0)}
 addEventListener('hashchange',route);route();
@@ -652,6 +819,265 @@ $('xPdf').onclick=async()=>{
   try{await exportPdf();xDlg.close()}
   catch(e){xBusy(false,'Could not create the PDF. Check your internet connection and try again.')}};
 
+// ---- counting (read-only summary: live counts at stats/today, saved days at history; the ESP32 only pushes to the database) ----
+let hist={},lBase=null,quietUntil=0,fMode='today',fFrom='',fTo='';
+// ---- summary period (which day or days the summary covers) ----
+const dayStr=d=>d.toLocaleDateString('en-CA');
+const addDays=(s,n)=>{const [y,m,d]=s.split('-').map(Number);return dayStr(new Date(y,m-1,d+n))};
+const fmtD=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-US',{month:'short',day:'numeric'})};
+function range(){
+  const t=localDay();let a,b=t;
+  if(fMode==='yesterday')a=b=addDays(t,-1);
+  else if(fMode==='7')a=addDays(t,-6);
+  else if(fMode==='30')a=addDays(t,-29);
+  else if(fMode==='month')a=t.slice(0,8)+'01';
+  else if(fMode==='custom'){a=fFrom||t;b=fTo||t;if(a>b)[a,b]=[b,a];
+    if((new Date(b)-new Date(a))/864e5>365)a=addDays(b,-365)}
+  else a=t;
+  return [a,b]}
+const incToday=()=>{const [a,b]=range(),t=localDay();return a<=t&&t<=b};
+const isLive=()=>{const [a,b]=range();return a===b&&a===localDay()};
+function periodName(a,b){
+  const t=localDay();
+  if(a===b)return a===t?'today':a===addDays(t,-1)?'yesterday':fmtD(a);
+  return fMode==='7'?'the last 7 days':fMode==='30'?'the last 30 days':fMode==='month'?'this month':fmtD(a)+' – '+fmtD(b)}
+// per-day totals: saved days come from history; today also adds the live counts still in stats/today
+function summary(){
+  const [a,b]=range(),t=localDay(),days=[];
+  for(let d=a;d<=b&&days.length<400;d=addDays(d,1)){
+    const h=hist[d]||{},lv=d===t?counts:{};
+    const v=GRADES.map(([k])=>Math.max(0,Number(h[k])||0)+Math.max(0,Number(lv[k])||0));
+    days.push({d,v,t:sum(v)})}
+  return {a,b,days}}
+const pageStart=Date.now(),rateLog=[],feedEv=[],gc={};
+const gradeOf=k=>GRADES.find(g=>g[0]===k),gIdx=k=>GRADES.findIndex(g=>g[0]===k);
+const localDay=()=>new Date().toLocaleDateString('en-CA');
+GRADES.forEach(([k,n,w],i)=>{
+  const d=document.createElement('div');d.className='card gc';d.style.setProperty('--i',i);d.style.setProperty('--c',COLORS[i]);
+  d.innerHTML='<div class="gh"><i></i><div><strong></strong><small></small></div></div><b>0</b><span class="gs">0% of today</span><div class="bar"><i></i></div>';
+  d.querySelector('strong').textContent=n;d.querySelector('small').textContent=w;
+  gc[k]=d;$('cGrid').appendChild(d)});
+const cmsg=(t,k)=>note($('cMsg'),t,k);
+const permMsg=x=>/permission/i.test(x.message||x.code)?'Permission denied. Allow signed-in users to write "stats" and "history" in your database rules.':'Could not save. Check your connection.';
+function onLive(c){
+  const v={};GRADES.forEach(([k])=>v[k]=Math.max(0,Number(c[k])||0));
+  const now=Date.now();
+  if(lBase&&incToday())GRADES.forEach(([k])=>{if(v[k]>lBase[k]){const el=gc[k];el.classList.remove('hit');void el.offsetWidth;el.classList.add('hit');setTimeout(()=>el.classList.remove('hit'),900)}});
+  if(lBase&&now>quietUntil){
+    GRADES.forEach(([k])=>{const d=v[k]-lBase[k];if(!d)return;
+      feedEv.unshift({t:now,k,n:d});if(d>0)rateLog.push({t:now,n:d})});
+    if(feedEv.length>30)feedEv.length=30}
+  lBase=v;renderFeed();renderRate();renderSummary()}
+function renderRate(){
+  if(!isLive())return;
+  const now=Date.now(),win=3e5;
+  while(rateLog.length&&now-rateLog[0].t>win)rateLog.shift();
+  const mins=Math.min(win,Math.max(6e4,now-pageStart))/6e4;
+  $('cRate').textContent=(sum(rateLog.map(e=>e.n))/mins).toFixed(1)}
+function renderFeed(){
+  const ul=$('cFeed');ul.textContent='';
+  if(!feedEv.length){const li=document.createElement('li');li.className='empty';li.textContent='Waiting for new eggs. They will show up here live.';ul.appendChild(li);return}
+  feedEv.forEach(e=>{
+    const li=document.createElement('li');li.style.setProperty('--c',COLORS[gIdx(e.k)]);
+    li.innerHTML='<span class="fn"></span><time></time>';
+    li.querySelector('.fn').textContent=(e.n>0?'+':'−')+fmt(Math.abs(e.n))+' '+gradeOf(e.k)[1];
+    if(e.n<0){const em=document.createElement('em');em.textContent=' adjusted';li.querySelector('.fn').appendChild(em)}
+    li.querySelector('time').textContent=ago(e.t);ul.appendChild(li)})}
+function renderSummary(){
+  const {a,b,days}=summary(),t=localDay(),single=a===b,tot=sum(days.map(x=>x.t)),pn=periodName(a,b);
+  const v=GRADES.map((_,i)=>sum(days.map(x=>x.v[i])));
+  const [y,m,dd]=a.split('-').map(Number);
+  $('fNote').textContent=single?new Date(y,m-1,dd).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}):fmtD(a)+' – '+fmtD(b)+' · '+days.length+' days';
+  $('cTot').textContent=fmt(tot);
+  $('cTotM').textContent='Eggs graded · '+pn.charAt(0).toUpperCase()+pn.slice(1);
+  GRADES.forEach(([k],i)=>{const el=gc[k];
+    el.querySelector('b').textContent=fmt(v[i]);
+    el.querySelector('.gs').textContent=(tot?Math.round(v[i]/tot*100):0)+'% of '+pn;
+    el.querySelector('.bar i').style.width=(tot?v[i]/tot*100:0)+'%'});
+  // card 2: live rate for today, daily average for longer periods
+  const act=days.filter(x=>x.t>0);
+  if(isLive()){$('cRateM').textContent='Eggs per minute · last 5 min';renderRate()}
+  else if(single){$('cRate').textContent='–';$('cRateM').textContent='Live rate is only shown for today'}
+  else{$('cRate').textContent=act.length?fmt(Math.round(tot/act.length)):'–';
+    $('cRateM').textContent=act.length?'Average per day · '+act.length+' day'+(act.length>1?'s':'')+' with data':'No data in this period'}
+  // card 3: most common grade
+  if(!tot){$('cTop').textContent='–';$('cTopM').textContent='No eggs graded in this period'}
+  else{const i=v.indexOf(Math.max(...v));$('cTop').textContent=GRADES[i][1];$('cTopM').textContent=fmt(v[i])+' eggs · '+Math.round(v[i]/tot*100)+'% of '+pn}
+  // card 4: vs the day before (one day) or busiest day (several days)
+  const c4=$('cPrev'),m4=$('cPrevM');c4.className='';
+  if(single){
+    const pd=addDays(a,-1),ph=hist[pd]||{},pt=sum(GRADES.map(([k])=>Math.max(0,Number(ph[k])||0)));
+    if(!pt){c4.textContent='–';m4.textContent='No saved data for '+fmtD(pd)}
+    else{const df=tot-pt;c4.textContent=(df>0?'+':df<0?'−':'')+fmt(Math.abs(df));c4.className=df>0?'pos':df<0?'neg':'';
+      m4.textContent='vs '+fmtD(pd)+' ('+fmt(pt)+' eggs)'}}
+  else{
+    const best=days.reduce((mx,x)=>x.t>mx.t?x:mx,{t:0});
+    if(!best.t){c4.textContent='–';m4.textContent='No data in this period'}
+    else{c4.textContent=fmtD(best.d);m4.textContent='Busiest day · '+fmt(best.t)+' eggs'}}}
+function renderHist(){
+  const [ra,rb]=range(),all=fMode==='today';
+  const keys=Object.keys(hist).filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&(all||(d>=ra&&d<=rb))).sort().reverse().slice(0,all?14:62),tb=$('hRows');
+  tb.textContent='';
+  $('hNote').textContent=keys.length?(all?'Last ':'')+keys.length+' saved day'+(keys.length>1?'s':'')+(all?'':' in this period'):'';
+  if(!keys.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=6;td.style.cssText='text-align:center;color:var(--muted);padding:22px 0';
+    td.textContent=all?'No saved days yet. Each day is saved automatically at midnight.':'No saved days in this period.';tr.appendChild(td);tb.appendChild(tr);return}
+  keys.forEach(d=>{
+    const h=hist[d]||{},v=GRADES.map(([k])=>Math.max(0,Number(h[k])||0)),[y,m,dd]=d.split('-').map(Number),tr=document.createElement('tr');
+    const cells=[new Date(y,m-1,dd).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}),fmt(sum(v)),...v.map(fmt)];
+    cells.forEach((t,i)=>{const td=document.createElement('td');td.textContent=t;if(i){td.className='num'}if(i===1)td.style.fontWeight='700';tr.appendChild(td)});
+    tb.appendChild(tr)})}
+// filter controls
+const fChips=document.querySelectorAll('.fchip');
+function applyFilter(){renderSummary();renderHist()}
+function setFilter(m){
+  fMode=m;fChips.forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.m===m)));
+  const t=localDay();$('fFrom').max=$('fTo').max=t;
+  $('fRange').hidden=m!=='custom';
+  if(m==='custom'){if(!fFrom)$('fFrom').value=fFrom=addDays(t,-6);if(!fTo)$('fTo').value=fTo=t}
+  applyFilter()}
+fChips.forEach(c=>c.onclick=()=>setFilter(c.dataset.m));
+$('fFrom').onchange=()=>{fFrom=$('fFrom').value;applyFilter()};
+$('fTo').onchange=()=>{fTo=$('fTo').value;applyFilter()};
+// ---- download the Counting summary (PDF or CSV) for the selected day or days ----
+const cDlg=$('cDlg');
+const fmtDY=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})};
+const dlLabel=(a,b)=>a===b?fmtDY(a):fmtDY(a)+' – '+fmtDY(b);
+const dlName=(a,b,ext)=>'eggsorter-counting-'+(a===b?a:a+'_to_'+b)+'.'+ext;
+function dlData(){const {a,b,days}=summary();return {a,b,days,v:GRADES.map((_,i)=>sum(days.map(x=>x.v[i]))),tot:sum(days.map(x=>x.t))}}
+function dlCsv(){
+  const {a,b,days,v,tot}=dlData(),q=x=>'"'+String(x).replace(/"/g,'""')+'"',row=(...c)=>c.map(q).join(','),L=[];
+  L.push(row('Eggsorter counting summary'));
+  L.push(row('Period',dlLabel(a,b)));
+  L.push(row('Generated',new Date().toLocaleString('en-US',{dateStyle:'medium',timeStyle:'short'})));
+  L.push(row('Days covered',days.length));
+  L.push(row('Total eggs',tot));
+  L.push('');
+  L.push(row('By grade'));
+  L.push(row('Grade','Weight','Eggs','Share (%)'));
+  GRADES.forEach(([k,n,w],i)=>L.push(row(n,w,v[i],tot?(v[i]/tot*100).toFixed(1):'0.0')));
+  L.push(row('Total','',tot,tot?'100.0':'0.0'));
+  L.push('');
+  L.push(row('Daily breakdown'));
+  L.push(row('Date','Total',...GRADES.map(g=>g[1])));
+  days.forEach(x=>L.push(row(x.d,x.t,...x.v)));
+  L.push(row('Total',tot,...v));
+  const el=document.createElement('a');el.href=URL.createObjectURL(new Blob(['\ufeff'+L.join('\n')],{type:'text/csv'}));
+  el.download=dlName(a,b,'csv');el.click();setTimeout(()=>URL.revokeObjectURL(el.href),1000)}
+async function dlPdf(){
+  if(!window.jspdf){
+    await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+    await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js')}
+  const {a,b,days,v,tot}=dlData(),doc=new window.jspdf.jsPDF({unit:'pt',format:'a4'});
+  const teal=[15,76,74],ink=[20,32,31],muted=[93,107,105],line=[221,227,224],M=40;
+  const W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight();
+  const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),cols=COLORS.map(rgb);
+  const single=days.length===1,act=days.filter(x=>x.t>0),top=tot?v.indexOf(Math.max(...v)):-1;
+  const best=days.reduce((m,x)=>x.t>m.t?x:m,{t:0}),[ay,am,ad]=a.split('-').map(Number);
+  const stamp=new Date().toLocaleString('en-US',{dateStyle:'medium',timeStyle:'short'});
+  // header band
+  doc.setFillColor(...teal);doc.rect(0,0,W,98,'F');
+  doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(244,182,44);doc.text('EGGSORTER',M,32);
+  doc.setFontSize(21);doc.setTextColor(255,255,255);doc.text('Counting summary',M,58);
+  doc.setFont('helvetica','normal');doc.setFontSize(10.5);doc.text(dlLabel(a,b),M,76);
+  doc.setFontSize(8.5);doc.setTextColor(178,203,200);doc.text('Generated '+stamp,W-M,76,{align:'right'});
+  // key figures
+  const tiles=[
+    ['Total eggs',fmt(tot),single?fmtDY(a):days.length+' days'],
+    ['Most common grade',top>=0?GRADES[top][1]:'–',top>=0?Math.round(v[top]/tot*100)+'% of eggs':'No eggs graded'],
+    single?['Day',new Date(ay,am-1,ad).toLocaleDateString('en-US',{weekday:'long'}),'Single day']
+          :['Daily average',act.length?fmt(Math.round(tot/act.length)):'–',act.length+' day'+(act.length===1?'':'s')+' with data'],
+    single?['Grades used',v.filter(x=>x>0).length+' of '+GRADES.length,'with eggs']
+          :['Busiest day',best.t?fmtD(best.d):'–',best.t?fmt(best.t)+' eggs':'No data']];
+  const gap=10,tw=(W-2*M-3*gap)/4;
+  tiles.forEach((t,i)=>{const x=M+i*(tw+gap),y=118;
+    doc.setFillColor(246,247,244);doc.setDrawColor(...line);doc.roundedRect(x,y,tw,62,8,8,'FD');
+    doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(...muted);doc.text(t[0],x+10,y+16);
+    doc.setFont('helvetica','bold');doc.setFontSize(15);doc.setTextColor(...ink);doc.text(String(t[1]),x+10,y+37);
+    doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(...muted);doc.text(String(t[2]),x+10,y+52)});
+  // eggs by grade, with a share bar per grade
+  doc.setFont('helvetica','bold');doc.setFontSize(12.5);doc.setTextColor(...ink);doc.text('Eggs by grade',M,210);
+  const common={margin:{left:M,right:M,bottom:48},theme:'striped',headStyles:{fillColor:teal,textColor:255,fontStyle:'bold'},
+    alternateRowStyles:{fillColor:[247,249,248]},footStyles:{fillColor:[232,238,236],textColor:ink,fontStyle:'bold'},
+    styles:{fontSize:10,cellPadding:{top:6,bottom:6,left:8,right:8},textColor:ink}};
+  doc.autoTable({...common,startY:220,
+    columnStyles:{0:{cellPadding:{top:6,bottom:6,left:26,right:8}},1:{halign:'right',cellWidth:80},2:{halign:'right',cellWidth:70},3:{cellWidth:150}},
+    head:[['Grade','Eggs','Share','Distribution']],
+    body:GRADES.map(([k,n,w],i)=>[n+'  ('+w+')',fmt(v[i]),(tot?Math.round(v[i]/tot*100):0)+'%','']),
+    foot:[['Total',fmt(tot),tot?'100%':'0%','']],
+    didDrawCell:h=>{
+      if(h.section!=='body')return;
+      const i=h.row.index;
+      if(h.column.index===0){doc.setFillColor(...cols[i]);doc.roundedRect(h.cell.x+9,h.cell.y+h.cell.height/2-4.5,9,9,2,2,'F')}
+      if(h.column.index===3){
+        const x=h.cell.x+8,w=h.cell.width-16,y=h.cell.y+h.cell.height/2-3;
+        doc.setFillColor(...line);doc.roundedRect(x,y,w,6,3,3,'F');
+        if(tot&&v[i]){doc.setFillColor(...cols[i]);doc.roundedRect(x,y,Math.max(6,w*v[i]/tot),6,3,3,'F')}}}});
+  // day by day (only when more than one day is selected)
+  if(!single){
+    let y=doc.lastAutoTable.finalY+32;
+    if(y>H-150){doc.addPage();y=56}
+    doc.setFont('helvetica','bold');doc.setFontSize(12.5);doc.setTextColor(...ink);doc.text('Daily breakdown',M,y);
+    const right={};for(let i=1;i<=GRADES.length+1;i++)right[i]={halign:'right'};
+    doc.autoTable({...common,startY:y+10,columnStyles:right,
+      head:[['Date','Total',...GRADES.map(g=>g[1])]],
+      body:days.map(x=>[fmtDY(x.d),fmt(x.t),...x.v.map(fmt)]),
+      foot:[['Total',fmt(tot),...v.map(fmt)]],
+      didParseCell:h=>{if(h.section==='body'&&days[h.row.index].t===0)h.cell.styles.textColor=[160,172,170]}})}
+  // footer on every page
+  const pages=doc.getNumberOfPages();
+  for(let i=1;i<=pages;i++){
+    doc.setPage(i);doc.setDrawColor(...line);doc.line(M,H-34,W-M,H-34);
+    doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(...muted);
+    doc.text('Eggsorter · Counting summary · '+dlLabel(a,b),M,H-20);
+    doc.text('Page '+i+' of '+pages,W-M,H-20,{align:'right'})}
+  doc.save(dlName(a,b,'pdf'))}
+function dlBusy(busy,t){$('cDlPdf').disabled=$('cDlCsv').disabled=busy;note($('cDlMsg'),t||'',busy?'':'bad')}
+$('cDl').onclick=()=>{dlBusy(false,'');cDlg.showModal()};
+$('cDlClose').onclick=()=>cDlg.close();
+cDlg.addEventListener('click',e=>{if(e.target===cDlg)cDlg.close()});
+$('cDlCsv').onclick=()=>{dlCsv();cDlg.close()};
+$('cDlPdf').onclick=async()=>{
+  dlBusy(true,'Preparing your PDF…');
+  try{await dlPdf();cDlg.close()}
+  catch(e){dlBusy(false,'Could not create the PDF. Check your internet connection and try again.')}};
+
+// ---- automatic daily save ----
+// stats/day holds the day the live counts (stats/today) belong to. When the date moves on, the first open
+// dashboard claims the new day, copies the live counts into history/<old day> and subtracts them from stats/today.
+// Increments are used, so eggs the sorter reports while this runs are kept.
+let liveLoaded=false,dayKnown=false,liveDay=null,rolling=false,rollBlockedUntil=0;
+async function maybeRoll(){
+  if(rolling||!liveLoaded||!dayKnown||Date.now()<rollBlockedUntil)return;
+  const today=localDay();
+  if(liveDay&&liveDay>=today)return;
+  rolling=true;let claimed=null;
+  try{
+    const {won,prev}=await claimDay(today);
+    if(!won)return;
+    claimed=prev;
+    const cur=GRADES.map(([k])=>Math.max(0,Number(counts[k])||0)),t=sum(cur);
+    if(!prev||!t){claimed=null;return}            // first run, or nothing counted
+    const o={};
+    GRADES.forEach(([k],i)=>{o['history/'+prev+'/'+k]=inc(cur[i]);o['stats/today/'+k]=inc(-cur[i])});
+    o['history/'+prev+'/savedAt']=Date.now();
+    quietUntil=Date.now()+4000;
+    await updatePaths(o);claimed=null;
+    feedEv.length=0;rateLog.length=0;renderFeed();renderRate();
+    note($('cEndM'),'Saved '+fmtD(prev)+' ('+fmt(t)+' eggs) automatically.','ok')}
+  catch(x){
+    quietUntil=0;rollBlockedUntil=Date.now()+3e5;      // try again in 5 minutes
+    if(claimed)try{await setPath('stats/day',claimed)}catch(e){}  // hand the day back so it is retried
+    note($('cEndM'),permMsg(x),'bad')}
+  finally{rolling=false}}
+function armMidnight(){
+  const n=new Date(),ms=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1,0,0,2)-n;
+  setTimeout(()=>{maybeRoll();armMidnight()},ms)}
+armMidnight();
+setInterval(maybeRoll,3e4);addEventListener('focus',maybeRoll);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)maybeRoll()});
+setInterval(()=>{renderFeed();renderRate();renderSummary()},15e3);
+renderFeed();setFilter('today');
+
 // ---- notifications: new data, and new versions of the app ----
 const NKEY='eggsorter-notifs',NMAX=30;
 const NICON={
@@ -748,6 +1174,47 @@ checkSite();setInterval(checkSite,12e4);addEventListener('focus',checkSite);
 renderAcc();renderExp();
 $('menu').onclick=()=>setDrawer(!document.body.classList.contains('open'));$('scrim').onclick=()=>setDrawer(false);
 $('out').onclick=async()=>{await logOut();location.replace('index.html')};
+
+// ---- motion: numbers count up, smooth theme switch, numbers replay when you open a page ----
+(()=>{
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  const SEL='.card b,.ovk dd,.total b';
+  const NUM=/^([^\d−-]*)(−|-)?(\d[\d,]*)(\.\d+)?([\s\S]*)$/;
+  const parse=t=>{const m=NUM.exec(t);if(!m||/[A-Za-z]/.test(m[1]))return null;
+    const dec=m[4]?m[4].length-1:0;
+    return {pre:m[1],neg:m[2]||'',val:parseFloat(m[3].replace(/,/g,'')+(m[4]||'')),dec,suf:m[5]}};
+  const draw=(p,v)=>p.pre+p.neg+v.toLocaleString('en-US',{minimumFractionDigits:p.dec,maximumFractionDigits:p.dec})+p.suf;
+  function run(el,text,from){
+    cancelAnimationFrame(el.__raf);
+    const p=parse(text);
+    if(!p||reduce.matches||from===p.val){el.__w=text;if(el.textContent!==text)el.textContent=text;el.__final=text;el.__cur=p?p.val:undefined;return}
+    const to=p.val,t0=performance.now(),dur=Math.min(900,350+Math.sqrt(Math.abs(to-from))*25);
+    el.__final=null;
+    const step=now=>{
+      const k=Math.min(1,(now-t0)/dur),v=from+(to-from)*(1-Math.pow(1-k,3));
+      const out=k<1?draw(p,p.dec?v:Math.round(v)):text;
+      el.__w=out;el.textContent=out;el.__cur=k<1?v:to;
+      if(k<1)el.__raf=requestAnimationFrame(step);else el.__final=text};
+    el.__raf=requestAnimationFrame(step)}
+  new MutationObserver(ms=>{
+    const seen=new Set();
+    ms.forEach(m=>{
+      const el=m.target.nodeType===3?m.target.parentElement:m.target;
+      if(!el||seen.has(el)||!el.matches||!el.matches(SEL))return;seen.add(el);
+      const text=el.textContent;
+      if(text===el.__w||text===el.__final)return;   // our own frame, or nothing new
+      run(el,text,el.__cur||0)})
+  }).observe(document.querySelector('.content')||document.body,{childList:true,characterData:true,subtree:true});
+  // opening a page replays its count-up
+  addEventListener('hashchange',()=>setTimeout(()=>{
+    const v=document.querySelector('.view:not([hidden])');if(!v)return;
+    v.querySelectorAll(SEL).forEach(el=>{const t=el.__final||el.textContent,p=parse(t);if(p&&p.val>0)run(el,t,0)})},60));
+  // fade colours when the theme changes
+  new MutationObserver(()=>{
+    const r=document.documentElement;r.classList.add('theming');
+    clearTimeout(window.__themingT);window.__themingT=setTimeout(()=>r.classList.remove('theming'),550)
+  }).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+})();
 </script>
     </body>
 </html>

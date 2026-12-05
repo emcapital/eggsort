@@ -12,7 +12,7 @@ import {
     sendPasswordResetEmail,
     updateProfile,
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import { getDatabase, ref, onValue, set, push, remove } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+import { getDatabase, ref, onValue, set, push, remove, update, increment, runTransaction } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
 const firebaseConfig = {
     apiKey: "AIzaSyB6K5BL2nThZsz6UpS9ai5KHXRvI9oQa4c",
@@ -67,5 +67,24 @@ export const resetPassword = (email) => sendPasswordResetEmail(auth, email);
 export const setPath = (path, value) => set(ref(db, path), value);
 export const addItem = (path, value) => push(ref(db, path), value); // adds a new child with a unique key
 export const removePath = (path) => remove(ref(db, path));
+
+// ---- Counting helpers ----
+// Several paths in one atomic write, e.g. updatePaths({ "stats/today/small": inc(1) })
+export const updatePaths = (paths) => update(ref(db), paths);
+// Server-side +/- (safe when the ESP32 and the dashboard write at the same moment)
+export const inc = (n) => increment(n);
+
+// ---- Automatic daily save ----
+// Moves stats/day (the day the live counts belong to) forward to `day`, atomically.
+// Only one open dashboard can win, so a day is never saved twice. Resolves { won, prev }.
+export const claimDay = async (day) => {
+    let prev = null;
+    const res = await runTransaction(ref(db, "stats/day"), (cur) => {
+        prev = cur;
+        if (typeof cur === "string" && cur >= day) return; // already rolled over: abort
+        return day;
+    });
+    return { won: res.committed, prev };
+};
 
 export { auth, db };

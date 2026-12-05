@@ -1,0 +1,42 @@
+{
+  "rules": {
+    "stats": {
+      ".read": "auth != null",
+      ".write": "auth != null",
+      "today": {
+        "$g": { ".validate": "newData.isNumber() && newData.val() >= 0" }
+      }
+    },
+    "history": {
+      ".read": "auth != null",
+      ".write": "auth != null"
+    },
+    "device": {
+      ".read": "auth != null",
+      ".write": "auth != null"
+    },
+    "profiles": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid",
+        "name": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 60" }
+      }
+    },
+    "accounting": {
+      ".read": "auth != null",
+      ".write": "auth != null",
+      "prices": {
+        "$grade": { ".validate": "newData.isNumber() && newData.val() >= 0" }
+      },
+      "expenses": {
+        "$id": {
+          ".validate": "newData.hasChildren(['desc', 'amount', 'ts'])",
+          "desc": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 120" },
+          "category": { ".validate": "newData.isString() && newData.val().length <= 30" },
+          "amount": { ".validate": "newData.isNumber() && newData.val() > 0" },
+          "ts": { ".validate": "newData.isNumber()" }
+        }
+      }
+    }
+  }
+}
