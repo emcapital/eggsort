@@ -1,6 +1,6 @@
 // Eggsorter – service worker
 // Bump VERSION whenever you change any cached file so users get the update.
-const VERSION = 'eggsorter-v1';
+const VERSION = 'eggsorter-v5';
 const SHELL = [
   './',
   './index.html',

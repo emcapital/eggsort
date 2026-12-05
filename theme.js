@@ -30,6 +30,8 @@
   window.EggTheme = {
     get: function () { return root.getAttribute('data-theme'); },
     set: function (t) { try { localStorage.setItem(KEY, t); } catch (e) { } apply(t); },
+    // forget the saved choice and follow the device setting again
+    clear: function () { try { localStorage.removeItem(KEY); } catch (e) { } apply(system()); },
     // pass the click event so the new theme spreads out from the button
     toggle: function (ev) {
       var self = this, next = this.get() === 'dark' ? 'light' : 'dark';

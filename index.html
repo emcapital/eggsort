@@ -213,10 +213,14 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--focus);outline-offs
       <div class="line" id="line"><div class="belt"></div><div
           class="scan"></div></div>
       <div class="bins" id="bins">
-        <div class="bin"><b>0</b><span>Small · under 53 g</span></div>
-        <div class="bin"><b>0</b><span>Medium · 53–63 g</span></div>
-        <div class="bin"><b>0</b><span>Large · 63–73 g</span></div>
-        <div class="bin"><b>0</b><span>XL · over 73 g</span></div>
+        <div class="bin"><b>0</b><span>No Weight · 40 g and below</span></div>
+        <div class="bin"><b>0</b><span>Peewee · 40.1–45 g</span></div>
+        <div class="bin"><b>0</b><span>Pullet · 45.1–50 g</span></div>
+        <div class="bin"><b>0</b><span>Small · 50.1–55 g</span></div>
+        <div class="bin"><b>0</b><span>Medium · 55.1–60 g</span></div>
+        <div class="bin"><b>0</b><span>Large · 60.1–65 g</span></div>
+        <div class="bin"><b>0</b><span>Extra Large · 65.1–70 g</span></div>
+        <div class="bin"><b>0</b><span>Jumbo · 70.1 g and up</span></div>
       </div>
       <div class="live"><i></i>Line 2 is grading now</div>
     </aside>
@@ -346,11 +350,11 @@ for(let i=0;i<9;i++){
   line.appendChild(e);
 }
 // live counters
-const bins=[...document.querySelectorAll('#bins .bin')],n=[12480,31960,27415,6032];
+const bins=[...document.querySelectorAll('#bins .bin')],n=[1240,3180,6420,12480,31960,27415,6032,1850];
 const fmt=v=>v.toLocaleString('en-US');
 bins.forEach((b,i)=>b.firstElementChild.textContent=fmt(n[i]));
 setInterval(()=>{
-  const r=Math.random(),i=r<.15?0:r<.55?1:r<.9?2:3;n[i]++;
+  const r=Math.random(),i=r<.02?0:r<.06?1:r<.12?2:r<.28?3:r<.55?4:r<.8?5:r<.93?6:7;n[i]++;
   const b=bins[i];b.firstElementChild.textContent=fmt(n[i]);
   b.classList.remove('hit');void b.offsetWidth;b.classList.add('hit');
 },900);

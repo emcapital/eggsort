@@ -83,6 +83,26 @@ h1{font-size:clamp(1.6rem,4vw,2.3rem);font-weight:800;letter-spacing:-.035em}
 :root[data-theme="dark"] .bar i{background:var(--yolk)}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
+/* ---- settings ---- */
+.srow{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+.srow:first-of-type{border-top:0;padding-top:0}
+.srow .st{min-width:0}.srow .st b{display:block;font-size:.92rem;font-weight:600}.srow .st small{display:block;color:var(--muted);font-size:.78rem;margin-top:2px;line-height:1.4}
+.sw{position:relative;flex:none;width:46px;height:26px;padding:0;border-radius:999px;background:var(--line);border:0}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .3s var(--ease)}
+.sw[aria-checked="true"]{background:var(--deep)}
+.sw[aria-checked="true"]::after{transform:translateX(20px)}
+:root[data-theme="dark"] .sw[aria-checked="true"]{background:var(--yolk)}
+.sw:hover{transform:none}
+.sw:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+:root[data-theme="dark"] .sw:focus-visible{outline-color:var(--yolk)}
+.sbtns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sbtns button{height:42px;width:100%;padding:0 4px;font-size:.78rem;white-space:nowrap}
+#sPeriod{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#sPeriod .fchip{width:100%;padding:0 8px;white-space:nowrap;text-align:center}
+.sbtns .danger{color:#d64545;border-color:color-mix(in srgb,#d64545 45%,var(--line))}
+.sbtns .danger:hover{border-color:#d64545}
+.sub a{color:var(--deep);font-weight:700}
+:root[data-theme="dark"] .sub a{color:var(--yolk)}
 /* ---- views / coming soon ---- */
 .view[hidden]{display:none}
 .view{animation:in .6s var(--ease) both}
@@ -322,6 +342,20 @@ body.nopen .toasts{display:none}
 .apanel .frange label{flex:1 1 150px;margin:0}
 .apanel .frange label span{display:block;margin-bottom:6px}
 @media (max-width:560px){.htable th:last-child,.htable td:last-child{display:table-cell}}
+/* phones: each saved day becomes a card instead of a wide table, so there is no sideways scrolling */
+@media (max-width:560px){
+  .htable,.htable tbody{display:block;width:100%}
+  .htable thead{display:none}
+  .htable tbody tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 6px;padding:14px 0;border-top:1px solid var(--line)}
+  .htable tbody tr:first-child{border-top:0;padding-top:0}
+  .htable tbody td{display:block;border:0;padding:0;text-align:left;font-size:.9rem}
+  .htable tbody td:nth-child(1){grid-column:1/3;font-weight:700}
+  .htable tbody td:nth-child(2){grid-column:3/5;text-align:right}
+  .htable tbody td:nth-child(2)::before{content:"Total ";color:var(--muted);font-weight:500;font-size:.8rem}
+  .htable tbody td:nth-child(n+3){padding:8px;border-radius:10px;background:var(--bg);font-weight:700;font-variant-numeric:tabular-nums}
+  .htable tbody td:nth-child(n+3)::before{content:attr(data-label);display:block;color:var(--muted);font-size:.66rem;font-weight:600;text-transform:uppercase;letter-spacing:.03em;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .htable tbody td[colspan]{grid-column:1/-1;text-align:center;font-weight:400}
+}
 
 /* ---- motion layer: smooth animation across the dashboard ---- */
 html{scroll-behavior:smooth}
@@ -474,6 +508,52 @@ body.open .scrim{animation:fade .3s ease both}
                 </div>
                 </div>
             </section>
+            <section class="view" id="v-settings" hidden>
+                <h1>Settings</h1>
+                <p class="sub">Preferences for this device. Your name, email and password are in <a href="#profile">Profile</a>.</p>
+                <div class="pgrid">
+                    <div class="pcard">
+                        <h2>Appearance</h2>
+                        <p class="pnote">Choose how Eggsorter looks. "Match device" follows your phone or computer.</p>
+                        <div class="fchips" id="sTheme" role="group" aria-label="Theme">
+                            <button type="button" class="fchip" data-t="light" aria-pressed="false">Light</button>
+                            <button type="button" class="fchip" data-t="dark" aria-pressed="false">Dark</button>
+                            <button type="button" class="fchip" data-t="system" aria-pressed="false">Match device</button>
+                        </div>
+                    </div>
+                    <div class="pcard">
+                        <h2>Notifications</h2>
+                        <div class="srow"><div class="st"><b>Egg counts</b><small>New eggs graded</small></div><button type="button" class="sw" role="switch" aria-checked="true" aria-label="Egg count alerts" data-k="eggs"></button></div>
+                        <div class="srow"><div class="st"><b>Expenses</b><small>New expenses added</small></div><button type="button" class="sw" role="switch" aria-checked="true" aria-label="Expense alerts" data-k="money"></button></div>
+                        <div class="srow"><div class="st"><b>Price changes</b><small>When egg prices are updated</small></div><button type="button" class="sw" role="switch" aria-checked="true" aria-label="Price change alerts" data-k="price"></button></div>
+                        <div class="srow"><div class="st"><b>App updates</b><small>When a new version is ready</small></div><button type="button" class="sw" role="switch" aria-checked="true" aria-label="App update alerts" data-k="system"></button></div>
+                        <div class="srow"><div class="st"><b>Pop-ups</b><small>Show a small pop-up when something new arrives</small></div><button type="button" class="sw" role="switch" aria-checked="true" aria-label="Pop-ups" data-k="toasts"></button></div>
+                        <div class="srow"><div class="st"><b>Alerts outside the app</b><small id="sDevS"></small></div><button type="button" class="secondary sm" id="sDevB" hidden>Turn on</button></div>
+                    </div>
+                    <div class="pcard">
+                        <h2>Counting</h2>
+                        <p class="pnote">The period the Counting page shows when you open the dashboard.</p>
+                        <div class="fchips" id="sPeriod" role="group" aria-label="Default period">
+                            <button type="button" class="fchip" data-m="today" aria-pressed="false">Today</button>
+                            <button type="button" class="fchip" data-m="yesterday" aria-pressed="false">Yesterday</button>
+                            <button type="button" class="fchip" data-m="7" aria-pressed="false">Last 7 days</button>
+                            <button type="button" class="fchip" data-m="30" aria-pressed="false">Last 30 days</button>
+                        </div>
+                    </div>
+                    <div class="pcard">
+                        <h2>App</h2>
+                        <p class="pnote">These settings are saved on this device only.</p>
+                        <div class="sbtns">
+                            <button class="secondary sm" id="sUpd" type="button">Check for updates</button>
+                            <button class="secondary sm" id="sCache" type="button">Clear app cache</button>
+                            <button class="secondary sm" id="sReset" type="button">Reset settings</button>
+                            <button class="secondary sm danger" id="sData" type="button">Reset data</button>
+                        </div>
+                        <div class="prow"><span class="pmsg" id="sMsg" role="status"></span></div>
+                    </div>
+                </div>
+            </section>
+
             <section class="view" id="v-accounting" hidden>
                 <h1>Accounting</h1>
                 <p class="sub">Estimated income from today's graded eggs, minus what you spent.</p>
@@ -557,7 +637,7 @@ body.open .scrim{animation:fade .3s ease both}
                     <div class="ahead"><h2>Previous days</h2><span class="pmsg" id="hNote"></span></div>
                     <div class="tscroll">
                         <table class="atable htable">
-                            <thead><tr><th>Date</th><th class="num">Total</th><th class="num">Small</th><th class="num">Medium</th><th class="num">Large</th><th class="num">XL</th></tr></thead>
+                            <thead><tr id="hHead"></tr></thead>
                             <tbody id="hRows"></tbody>
                         </table>
                     </div>
@@ -612,11 +692,12 @@ body.open .scrim{animation:fade .3s ease both}
         <script type="module">
 import {watchAuth,logOut,watchPath,db,saveProfile,resetPassword,setPath,addItem,removePath,updatePaths,inc,claimDay} from './firebase.js';
 const $=id=>document.getElementById(id),fmt=v=>v.toLocaleString('en-US');
-// Where the grade counts live in your Realtime Database: { small: 0, medium: 0, large: 0, xl: 0 }
+// Where the grade counts live in your Realtime Database: { nw: 0, peewee: 0, pullet: 0, small: 0, medium: 0, large: 0, xl: 0, jumbo: 0 }
 const DATA_PATH='stats/today';
-const GRADES=[['small','Small','under 53 g'],['medium','Medium','53–63 g'],['large','Large','63–73 g'],['xl','XL','over 73 g']];
+// DTI standard egg sizes by weight: [database key, name, weight range, short name]
+const GRADES=[['nw','No Weight (NW)','40 g and below','NW'],['peewee','Peewee (PW)','40.1–45 g','PW'],['pullet','Pullet (PL)','45.1–50 g','PL'],['small','Small','50.1–55 g','Small'],['medium','Medium','55.1–60 g','Medium'],['large','Large','60.1–65 g','Large'],['xl','Extra Large (XL)','65.1–70 g','XL'],['jumbo','Jumbo','70.1 g and up','Jumbo']];
 const st=$('st');
-const COLORS=['#f4b62c','#e08a1e','#0f7c78','#7aa7a3'];
+const COLORS=['#9aa5a3','#c9a227','#f4b62c','#e08a1e','#d9622b','#0f7c78','#3f9c97','#7aa7a3'];
 const mix=$('mix'),mixl=$('mixl'),segs=[],legend=[];
 GRADES.forEach(([k,n],i)=>{
   const seg=document.createElement('i');seg.style.background=COLORS[i];seg.style.flexGrow=0;seg.title=n;mix.appendChild(seg);segs.push(seg);
@@ -663,9 +744,9 @@ function setDrawer(open){document.body.classList.toggle('open',open);menuBtn.set
 function route(){
   const raw=(location.hash||'#overview').slice(1),k=VIEWS[raw]?raw:'overview';
   document.querySelectorAll('.nav a').forEach(a=>{const on=a.dataset.view===k;a.classList.toggle('active',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
-  const ov=k==='overview',pr=k==='profile',ac=k==='accounting',ct=k==='counting';
-  $('v-overview').hidden=!ov;$('v-profile').hidden=!pr;$('v-accounting').hidden=!ac;$('v-counting').hidden=!ct;$('v-soon').hidden=ov||pr||ac||ct;
-  if(!ov&&!pr&&!ac&&!ct){$('soonT').textContent=VIEWS[k]+' – coming soon';$('soonI').innerHTML=ICONS[k]}
+  const ov=k==='overview',pr=k==='profile',ac=k==='accounting',ct=k==='counting',se=k==='settings';
+  $('v-overview').hidden=!ov;$('v-profile').hidden=!pr;$('v-accounting').hidden=!ac;$('v-counting').hidden=!ct;$('v-settings').hidden=!se;$('v-soon').hidden=ov||pr||ac||ct||se;
+  if(!ov&&!pr&&!ac&&!ct&&!se){$('soonT').textContent=VIEWS[k]+' – coming soon';$('soonI').innerHTML=ICONS[k]}
   document.title='Eggsorter – '+VIEWS[k];
   setDrawer(false);window.scrollTo(0,0)}
 addEventListener('hashchange',route);route();
@@ -676,6 +757,55 @@ const SUNP='<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 
 function themeBtn(){const d=EggTheme.get()==='dark',b=$('themeBtn');
   b.querySelector('svg').innerHTML=d?SUNP:MOONP;b.querySelector('.lbl').textContent=d?'Light mode':'Dark mode';b.title=d?'Switch to light mode':'Switch to dark mode'}
 $('themeBtn').onclick=e=>EggTheme.toggle(e);addEventListener('themechange',themeBtn);themeBtn();
+
+// ---- settings (saved on this device in localStorage; name, email and password stay in Profile) ----
+const SKEY='eggsorter-settings',PERIODS=['today','yesterday','7','30'];
+const defSet=()=>({notif:{eggs:true,money:true,price:true,system:true},toasts:true,period:'today'});
+let SET=defSet();
+try{const s=JSON.parse(localStorage.getItem(SKEY)||'{}');
+  SET.notif={...SET.notif,...(s.notif||{})};SET.toasts=s.toasts!==false;if(PERIODS.includes(s.period))SET.period=s.period}catch(e){}
+const saveS=()=>{try{localStorage.setItem(SKEY,JSON.stringify(SET))}catch(e){}};
+const sMsg=(t,k)=>note($('sMsg'),t,k);
+function renderSet(){
+  document.querySelectorAll('.sw[data-k]').forEach(b=>{const k=b.dataset.k,on=k==='toasts'?SET.toasts:SET.notif[k]!==false;b.setAttribute('aria-checked',String(on))});
+  let th='system';try{const t=localStorage.getItem('eggsorter-theme');if(t==='light'||t==='dark')th=t}catch(e){}
+  document.querySelectorAll('#sTheme .fchip').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.t===th)));
+  document.querySelectorAll('#sPeriod .fchip').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.m===SET.period)));
+  const s=$('sDevS'),b=$('sDevB'),ok='Notification' in window,p=ok?Notification.permission:'none';
+  s.textContent=!ok?'Not supported on this browser':p==='granted'?'On. You get an alert when the app is in the background.':p==='denied'?'Blocked. Allow notifications for this site in your browser settings.':'Get alerts when the app is in the background';
+  b.hidden=!ok||p!=='default'}
+document.querySelectorAll('.sw[data-k]').forEach(b=>b.onclick=()=>{
+  const k=b.dataset.k;if(k==='toasts')SET.toasts=!SET.toasts;else SET.notif[k]=SET.notif[k]===false;
+  saveS();renderSet()});
+document.querySelectorAll('#sTheme .fchip').forEach(c=>c.onclick=e=>{c.dataset.t==='system'?EggTheme.clear():EggTheme.set(c.dataset.t);renderSet()});
+document.querySelectorAll('#sPeriod .fchip').forEach(c=>c.onclick=()=>{SET.period=c.dataset.m;saveS();renderSet();sMsg('Saved','ok')});
+$('sDevB').onclick=async()=>{try{await Notification.requestPermission()}catch(e){}renderSet();$('nfoot').hidden=!('Notification' in window)||Notification.permission!=='default'};
+$('sUpd').onclick=async()=>{
+  sMsg('Checking…');
+  try{const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();
+    if(!r){sMsg('Updates are checked automatically when you open the app.');return}
+    await r.update();sMsg(r.installing||r.waiting?'A new version is ready. Refresh to use it.':'You are on the latest version.','ok')}
+  catch(e){sMsg('Could not check. Check your connection.','bad')}};
+$('sCache').onclick=async()=>{
+  if(!confirm('Clear the saved app files on this device and reload? Your data stays safe in the database.'))return;
+  sMsg('Clearing…');
+  try{if(window.caches)await Promise.all((await caches.keys()).map(k=>caches.delete(k)));
+    if(navigator.serviceWorker)await Promise.all((await navigator.serviceWorker.getRegistrations()).map(r=>r.unregister()));
+    location.reload()}
+  catch(e){sMsg('Could not clear the cache.','bad')}};
+$('sReset').onclick=()=>{
+  if(!confirm('Reset all settings on this device to their defaults?'))return;
+  SET=defSet();saveS();EggTheme.clear();renderSet();sMsg('Settings reset','ok')};
+$('sData').onclick=async()=>{
+  const a=prompt('This permanently deletes ALL egg counts, saved days, expenses and prices for everyone using this dashboard. Profiles are kept.\n\nType RESET to confirm.');
+  if(a===null)return;
+  if(a.trim()!=='RESET'){sMsg('Not reset. You must type RESET exactly.','bad');return}
+  $('sData').disabled=true;sMsg('Deleting data…');
+  try{for(const p of ['stats/today','history','accounting/expenses','accounting/prices'])await removePath(p);
+    sMsg('All data was reset.','ok')}
+  catch(x){sMsg(/permission/i.test(x.message||x.code)?'Permission denied. Check your database rules.':'Could not reset. Check your connection.','bad')}
+  finally{$('sData').disabled=false}};
+addEventListener('themechange',renderSet);renderSet();
 
 // ---- profile (saved at profiles/<uid> in the Realtime Database) ----
 let me=null,dbName='',dirty=false;
@@ -701,7 +831,7 @@ $('pr').onclick=async()=>{
   finally{$('pr').disabled=false}};
 // ---- accounting (prices at accounting/prices, expenses at accounting/expenses) ----
 const PHP=new Intl.NumberFormat('en-PH',{style:'currency',currency:'PHP'}),money=v=>PHP.format(v||0);
-const DEFAULT_PRICES={small:5.5,medium:6.5,large:7.5,xl:8.5};
+const DEFAULT_PRICES={nw:3,peewee:4,pullet:5,small:5.5,medium:6.5,large:7.5,xl:8.5,jumbo:9.5};
 let counts={},prices={...DEFAULT_PRICES},expenses=[],priceDirty=false;
 const sum=a=>a.reduce((x,y)=>x+y,0),pIn={},rowEl={};
 GRADES.forEach(([k,n,w])=>{
@@ -919,15 +1049,17 @@ function renderHist(){
   const keys=Object.keys(hist).filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&(all||(d>=ra&&d<=rb))).sort().reverse().slice(0,all?14:62),tb=$('hRows');
   tb.textContent='';
   $('hNote').textContent=keys.length?(all?'Last ':'')+keys.length+' saved day'+(keys.length>1?'s':'')+(all?'':' in this period'):'';
-  if(!keys.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=6;td.style.cssText='text-align:center;color:var(--muted);padding:22px 0';
+  if(!keys.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=GRADES.length+2;td.style.cssText='text-align:center;color:var(--muted);padding:22px 0';
     td.textContent=all?'No saved days yet. Each day is saved automatically at midnight.':'No saved days in this period.';tr.appendChild(td);tb.appendChild(tr);return}
   keys.forEach(d=>{
     const h=hist[d]||{},v=GRADES.map(([k])=>Math.max(0,Number(h[k])||0)),[y,m,dd]=d.split('-').map(Number),tr=document.createElement('tr');
     const cells=[new Date(y,m-1,dd).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}),fmt(sum(v)),...v.map(fmt)];
-    cells.forEach((t,i)=>{const td=document.createElement('td');td.textContent=t;if(i){td.className='num'}if(i===1)td.style.fontWeight='700';tr.appendChild(td)});
+    cells.forEach((t,i)=>{const td=document.createElement('td');td.textContent=t;td.dataset.label=i>1?GRADES[i-2][3]:'';if(i){td.className='num'}if(i===1)td.style.fontWeight='700';tr.appendChild(td)});
     tb.appendChild(tr)})}
+// history table header: Date, Total, then one column per grade
+{const hh=$('hHead');['Date','Total',...GRADES.map(g=>g[3])].forEach((t,i)=>{const th=document.createElement('th');th.textContent=t;if(i)th.className='num';hh.appendChild(th)})}
 // filter controls
-const fChips=document.querySelectorAll('.fchip');
+const fChips=document.querySelectorAll('#fChips .fchip');
 function applyFilter(){renderSummary();renderHist()}
 function setFilter(m){
   fMode=m;fChips.forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.m===m)));
@@ -1018,8 +1150,8 @@ async function dlPdf(){
     if(y>H-150){doc.addPage();y=56}
     doc.setFont('helvetica','bold');doc.setFontSize(12.5);doc.setTextColor(...ink);doc.text('Daily breakdown',M,y);
     const right={};for(let i=1;i<=GRADES.length+1;i++)right[i]={halign:'right'};
-    doc.autoTable({...common,startY:y+10,columnStyles:right,
-      head:[['Date','Total',...GRADES.map(g=>g[1])]],
+    doc.autoTable({...common,styles:{...common.styles,fontSize:8,cellPadding:{top:5,bottom:5,left:4,right:4}},startY:y+10,columnStyles:right,
+      head:[['Date','Total',...GRADES.map(g=>g[3])]],
       body:days.map(x=>[fmtDY(x.d),fmt(x.t),...x.v.map(fmt)]),
       foot:[['Total',fmt(tot),...v.map(fmt)]],
       didParseCell:h=>{if(h.section==='body'&&days[h.row.index].t===0)h.cell.styles.textColor=[160,172,170]}})}
@@ -1076,7 +1208,7 @@ armMidnight();
 setInterval(maybeRoll,3e4);addEventListener('focus',maybeRoll);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)maybeRoll()});
 setInterval(()=>{renderFeed();renderRate();renderSummary()},15e3);
-renderFeed();setFilter('today');
+renderFeed();setFilter(SET.period);
 
 // ---- notifications: new data, and new versions of the app ----
 const NKEY='eggsorter-notifs',NMAX=30;
@@ -1127,10 +1259,11 @@ function deviceAlert(n){
   const o={body:n.body||'',icon:'icons/icon-192.png',badge:'icons/icon-192.png',tag:n.type};
   (navigator.serviceWorker?navigator.serviceWorker.ready.then(r=>r.showNotification(n.title,o)):Promise.reject()).catch(()=>{try{new Notification(n.title,o)}catch(e){}})}
 function notify(type,title,body,action,key){
+  if(SET.notif[type]===false)return;
   if(key&&notifs.some(n=>n.key===key))return;
   const n={id:Date.now()+Math.random(),type,title,body,action,key,ts:Date.now(),read:false};
   notifs.unshift(n);notifs=notifs.slice(0,NMAX);saveN();renderN();
-  if(!npanel.classList.contains('open'))toast(n);
+  if(SET.toasts&&!npanel.classList.contains('open'))toast(n);
   bell.classList.remove('ring');void bell.offsetWidth;bell.classList.add('ring');deviceAlert(n)}
 setInterval(renderN,6e4);renderN();
 
